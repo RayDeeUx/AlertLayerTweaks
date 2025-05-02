@@ -1,4 +1,6 @@
 # AlertLayerTweaks Changelog
+## v1.0.3
+- Experimental iOS support.
 ## v1.0.2
 - Lower text scale limit to 1.0.
   - Too many people were abusing it to the point that it broke the BetterInfo changelog popup and Cvolton had to clean up the mess.

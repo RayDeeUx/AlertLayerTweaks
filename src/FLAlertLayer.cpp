@@ -4,9 +4,12 @@
 using namespace geode::prelude;
 
 class $modify(MyFLAlertLayer, FLAlertLayer) {
+	static void onModify(auto& self) {
+		(void) self.setHookPriority("FLAlertLayer::show", -3999);
+	}
 	bool init(FLAlertLayerProtocol* delegate, char const* title, gd::string desc, char const* btn1, char const* btn2, float width, bool scroll, float height, float textScale) {
 		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
-		if (!Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer"))) {
+		if (!Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) {
 			return FLAlertLayer::init(delegate, title, desc, btn1, btn2, width, scroll, height, textScale);
 		}
 		std::string titleString = title;
@@ -61,5 +64,33 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			log::info("also, there's a small chance text contents may have changed based on what mods you have installed. consult your mods list to confirm.");
 		}
 		return FLAlertLayer::init(delegate, title, desc, btn1, btn2, desiredWidth, desiredScroll, desiredHeight, desiredScale);
+	}
+	void show() {
+		FLAlertLayer::show();
+		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
+		if (!Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
+		bool timestep = false;
+		for (CCNode* child : CCArrayExt<CCNode*>(this->getChildren())) {
+			const std::string& nodeID = child->getID();
+			if (geode::utils::string::startsWith(nodeID, "timestepyt") && !timestep) {
+				timestep = true;
+				continue; // dont touch deltarune textboxes stuff
+			}
+			if (geode::cocos::getObjectName(child) == "cocos2d::extension::CCScale9Sprite" || geode::cocos::getObjectName(child) == "cocos2d::CCSprite") {
+				child->setVisible(false);
+			}
+		}
+		if (timestep || !this->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
+		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
+		if (std::filesystem::exists(customBGFile)) {
+			cocos2d::extension::CCScale9Sprite* bg = this->getChildByID("background");
+			geode::NineScale* newBackground = geode::NineScale::create(geode::utils::string::pathToString(customBGFile.c_str()));
+			newBackground->setID("custom-background"_spr);
+			newBackground->setContentSize(bg->getContentSize());
+			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
+			newBackground->setPosition(bg->getPosition());
+			newBackground->setColor(bg->getColor());
+			newBackground->setOpacity(bg->getOpacity());
+		}
 	}
 };

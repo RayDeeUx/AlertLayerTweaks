@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.2",
+	"geode": "5.4.0",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,14 @@
 	},
 	"id": "raydeeux.alertlayertweaks",
 	"name": "AlertLayerTweaks",
-	"version": "v1.0.4",
+	"version": "v1.0.5",
 	"developer": "RayDeeUx",
 	"description": "Modifies FLAlertLayers as you please; mostly to fit more text onto the screen. Useful for mods with long descriptions for their settings.",
 	"repository": "https://github.com/RayDeeUx/AlertLayerTweaks",
+	"dependencies": {
+		"geode.node-ids": ">=1.21.0",
+		"prevter.imageplus": ">=1.0.5"
+	},
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
@@ -92,6 +96,12 @@
 				"big-arrow-step": 0,
 				"slider-step": 1
 			}
+		},
+		"customBackground": {
+			"name": "Custom Background",
+			"description": "Leave blank to disable this feature. To have a transparent background, set this to a transparent image.",
+			"type": "file",
+			"default": ""
 		},
 		"logging": {
 			"name": "Enable Logging",

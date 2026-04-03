@@ -85,8 +85,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
 		if (std::filesystem::exists(customBGFile)) {
 			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->m_mainLayer->getChildByID("background"));
-			// CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
-			geode::NineSlice* newBackground = geode::NineSlice::create(geode::utils::string::pathToString(customBGFile).c_str());
+			CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
 			newBackground->setID("custom-background"_spr);
 			newBackground->setZOrder(bg->getZOrder());
 			newBackground->setScaleX(newBackground->getContentWidth() / bg->getContentWidth());

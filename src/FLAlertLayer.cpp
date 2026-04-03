@@ -92,7 +92,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			newBackground->setPosition(bg->getPosition());
 			newBackground->setColor(bg->getColor());
 			newBackground->setOpacity(bg->getOpacity());
-			if (bg->getParent()) bg->getParent()->addChild(newBackground);
+			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);
 		}
 	}
 };

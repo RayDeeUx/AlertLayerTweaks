@@ -90,8 +90,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			newBackground->setZOrder(bg->getZOrder());
 			newBackground->setScaleX(std::clamp<float>(bg->getContentWidth() / newBackground->getContentWidth(), 0.f, 1.f));
 			newBackground->setScaleX(std::clamp<float>(newBackground->getContentWidth() / bg->getContentWidth(), 0.f, 1.f));
-			if (bg->getContentHeight() < newBackground->getScaledContentHeight()) newBackground->setScaleY(std::clamp<float>(bg->getContentHeight() / newBackground->getContentHeight(), 0.f, 1.f));
-			if (bg->getContentWidth() < newBackground->getScaledContentWidth()) newBackground->setScaleY(std::clamp<float>(newBackground->getContentHeight() / bg->getContentHeight(), 0.f, 1.f));
+			if (bg->getContentHeight() > newBackground->getScaledContentHeight()) newBackground->setScaleY(std::clamp<float>(bg->getContentHeight() / newBackground->getContentHeight(), 0.f, 1.f));
+			if (bg->getContentWidth() > newBackground->getScaledContentWidth()) newBackground->setScaleY(std::clamp<float>(newBackground->getContentHeight() / bg->getContentHeight(), 0.f, 1.f));
 			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBackground->setPosition(bg->getPosition());
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);

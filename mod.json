@@ -115,9 +115,14 @@
 		},
 		"customBackgroundAsNineSlice": {
 			"name": "Custom Background as NineSlice/CCScale9Sprite (.PNG FILES ONLY)",
-			"description": "Treats the custom background of your choice (assuming it's a PNG file) as a NineSlice/CCScale9Sprite to avoid unnecessary warping in certain areas. Useful for changing the background to the texture of a dynamically resizable square without worrying about extremely stretched corners.",
-			"type": "bool",
-			"default": false
+			"description": "Treats the custom background of your choice (assuming it's a PNG file) as a NineSlice or CCScale9Sprite to avoid unnecessary warping in certain areas. Useful for changing the background to the texture of a dynamically resizable square without worrying about extremely stretched corners.",
+			"type": "string",
+			"default": "Disabled",
+			"one-of": [
+				"Disabled",
+				"NineSlice",
+				"CCScale9Sprite"
+			]
 		},
 		"customBackgroundOpacity": {
 			"name": "Custom Background Opacity",

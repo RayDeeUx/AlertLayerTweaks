@@ -86,10 +86,16 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		if (std::filesystem::exists(customBGFile)) {
 			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->m_mainLayer->getChildByID("background"));
 			CCNode* newBGToAdd = nullptr;
-			if (geode::Mod::get()->getSettingValue<bool>("customBackgroundAsNineSlice") && customBGFile.extension().string() == ".png") {
+			if (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "NineSlice" && customBGFile.extension().string() == ".png") {
 				geode::NineSlice* newBackgroundSlice = geode::NineSlice::create(geode::utils::string::pathToString(customBGFile).c_str());
 				newBackgroundSlice->setContentSize(bg->getContentSize());
+				newBackgroundSlice->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customBackgroundOpacity"), 0, 255));
 				newBGToAdd = newBackgroundSlice;
+			} else (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "CCScale9Sprite" && customBGFile.extension().string() == ".png") {
+				cocos2d::extension::CCScale9Sprite* newBackgroundScale9 = cocos2d::extension::CCScale9Sprite::create(geode::utils::string::pathToString(customBGFile).c_str());
+				newBackgroundScale9->setContentSize(bg->getContentSize());
+				newBackgroundScale9->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customBackgroundOpacity"), 0, 255));
+				newBGToAdd = newBackgroundScale9;
 			} else {
 				CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
 				const float bgW = bg->getContentWidth();

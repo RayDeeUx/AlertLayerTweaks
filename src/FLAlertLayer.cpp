@@ -85,18 +85,29 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
 		if (std::filesystem::exists(customBGFile)) {
 			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->m_mainLayer->getChildByID("background"));
-			CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
-			newBackground->setID("custom-background"_spr);
-			newBackground->setZOrder(bg->getZOrder());
-			const float bgW = bg->getContentWidth();
-			const float bgH = bg->getContentHeight();
-			const float nbW = newBackground->getContentWidth();
-			const float nbH = newBackground->getContentHeight();
-			newBackground->setScaleX((nbW > 0.0f) ? (bgW / nbW) : 1.0f);
-			newBackground->setScaleY((nbH > 0.0f) ? (bgH / nbH) : 1.0f);
-			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
-			newBackground->setPosition(bg->getPosition());
+			CCNode* newBGToAdd = nullptr;
+			if (geode::Mod::get()->getSettingValue<bool>("customBackgroundAsNineSlice") && customBGFile.extension().string() == ".png") {
+				geode::NineSlice* newBackgroundSlice = geode::NineSlice::create(geode::utils::string::pathToString(customBGFile).c_str());
+				newBackgroundSlice->setContentSize(bg->getContentSize());
+				newBGToAdd = newBackgroundSlice;
+			} else {
+				CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
+				const float bgW = bg->getContentWidth();
+				const float bgH = bg->getContentHeight();
+				const float nbW = newBackground->getContentWidth();
+				const float nbH = newBackground->getContentHeight();
+				newBackground->setScaleX((nbW > 0.0f) ? (bgW / nbW) : 1.0f);
+				newBackground->setScaleY((nbH > 0.0f) ? (bgH / nbH) : 1.0f);
+				newBackground->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customBackgroundOpacity"), 0, 255));
+				newBGToAdd = newBackground;
+			}
+			newBGToAdd->setZOrder(bg->getZOrder());
+			newBGToAdd->setPosition(bg->getPosition());
+			newBGToAdd->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
+			newBGToAdd->setID("custom-background"_spr);
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);
+		} else if (this->m_mainLayer->getChildByID("background")) {
+			this->m_mainLayer->getChildByID("background")->setVisible(true);
 		}
 	}
 };

@@ -113,6 +113,29 @@
 				]
 			}
 		},
+		"customBackgroundAsNineSlice": {
+			"name": "Custom Background as NineSlice/CCScale9Sprite (.PNG FILES ONLY)",
+			"description": "Treats the custom background of your choice (assuming it's a PNG file) as a NineSlice/CCScale9Sprite to avoid unnecessary warping in certain areas. Useful for changing the background to the texture of a dynamically resizable square without worrying about extremely stretched corners.",
+			"type": "bool",
+			"default": false
+		},
+		"customBackgroundOpacity": {
+			"name": "Custom Background Opacity",
+			"description": "Set the opacity of the custom background of your choice.",
+			"type": "int",
+			"default": 255,
+			"min": 1,
+			"max": 255,
+			"control": {
+				"input": true,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 5,
+				"big-arrow-step": 10,
+				"slider-step": 1
+			}
+		},
 		"logging": {
 			"name": "Enable Logging",
 			"description": "Logs the properties of <cy>most</c> Alert Layers, in case something goes wrong.",

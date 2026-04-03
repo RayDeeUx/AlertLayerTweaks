@@ -88,10 +88,12 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
 			newBackground->setID("custom-background"_spr);
 			newBackground->setZOrder(bg->getZOrder());
-			newBackground->setScaleX(std::clamp<float>(bg->getContentWidth() / newBackground->getContentWidth(), 0.f, 1.f));
-			if (bg->getContentWidth() < (newBackground->getScaledWidth() * newBackground->getScaleX())) newBackground->setScaleX(std::clamp<float>(newBackground->getContentWidth() / bg->getContentWidth(), 0.f, 1.f));
-			newBackground->setScaleY(std::clamp<float>(bg->getContentHeight() / newBackground->getContentHeight(), 0.f, 1.f));
-			if (bg->getContentHeight() < (newBackground->getScaledHeight() * newBackground->getScaleY())) newBackground->setScaleY(std::clamp<float>(newBackground->getContentHeight() / bg->getContentHeight(), 0.f, 1.f));
+			const float bgW = bg->getContentWidth();
+			const float bgH = bg->getContentHeight();
+			const float nbW = newBackground->getContentWidth();
+			const float nbH = newBackground->getContentHeight();
+			newBackground->setScaleX((nbW > 0.0f ? std::clamp<float>(bgW / nbW, 0.0f, 1.0f) : 1.0f));
+			newBackground->setScaleY((nbH > 0.0f ? std::clamp<float>(bgH / nbH, 0.0f, 1.0f) : 1.0f));
 			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBackground->setPosition(bg->getPosition());
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);

@@ -70,14 +70,13 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
 		if (!Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
 		bool timestep = false;
-		for (CCNode* child : CCArrayExt<CCNode*>(this->getChildren())) {
+		for (CCNode* child : CCArrayExt<CCNode*>(this->m_mainLayer->getChildren())) {
 			const std::string& nodeID = child->getID();
 			if (geode::utils::string::startsWith(nodeID, "timestepyt") && !timestep) {
 				timestep = true;
 				continue; // dont touch deltarune textboxes stuff
 			}
-			geode::log::info("geode::cocos::getObjectName(child): {}", geode::cocos::getObjectName(child));
-			if (geode::cocos::getObjectName(child) == "CCScale9Sprite" || geode::cocos::getObjectName(child) == "CCSprite") {
+			if (geode::cocos::getObjectName(child) == "cocos2d::extension::CCScale9Sprite" || geode::cocos::getObjectName(child) == "cocos2d::CCSprite") {
 				child->setVisible(false);
 			}
 		}

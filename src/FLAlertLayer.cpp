@@ -81,13 +81,14 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 				child->setVisible(false);
 			}
 		}
-		if (timestep || !this->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
+		if (timestep || !this->m_mainLayer->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
 		if (std::filesystem::exists(customBGFile)) {
 			geode::log::info("HELLO YES FILE EXISTS");
 			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->getChildByID("background"));
 			geode::NineSlice* newBackground = geode::NineSlice::create(geode::utils::string::pathToString(customBGFile.c_str()));
 			newBackground->setID("custom-background"_spr);
+			newBackground->setZOrder(bg->getZOrder());
 			newBackground->setContentSize(bg->getContentSize());
 			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBackground->setPosition(bg->getPosition());

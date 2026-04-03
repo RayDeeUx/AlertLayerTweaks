@@ -90,8 +90,6 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			newBackground->setContentSize(bg->getContentSize());
 			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBackground->setPosition(bg->getPosition());
-			newBackground->setColor(bg->getColor());
-			newBackground->setOpacity(bg->getOpacity());
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);
 		}
 	}

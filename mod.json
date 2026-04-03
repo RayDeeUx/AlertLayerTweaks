@@ -101,7 +101,17 @@
 			"name": "Custom Background",
 			"description": "Leave blank to disable this feature. To have a transparent background, set this to a transparent image.",
 			"type": "file",
-			"default": ""
+			"default": "",
+			"control": {
+				"filters": [
+					{
+						"description": "Images",
+						"files": [
+							"*.png", "*.gif", ".webp"
+						]
+					}
+				]
+			}
 		},
 		"logging": {
 			"name": "Enable Logging",

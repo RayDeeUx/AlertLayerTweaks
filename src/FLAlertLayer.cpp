@@ -92,8 +92,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			const float bgH = bg->getContentHeight();
 			const float nbW = newBackground->getContentWidth();
 			const float nbH = newBackground->getContentHeight();
-			newBackground->setScaleX((nbW > 0.0f ? std::clamp<float>(bgW / nbW, 0.0f, 1.0f) : 1.0f));
-			newBackground->setScaleY((nbH > 0.0f ? std::clamp<float>(bgH / nbH, 0.0f, 1.0f) : 1.0f));
+			newBackground->setScaleX((nbW > 0.0f) ? (bgW / nbW) : 1.0f);
+			newBackground->setScaleY((nbH > 0.0f) ? (bgH / nbH) : 1.0f);
 			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBackground->setPosition(bg->getPosition());
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);

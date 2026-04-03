@@ -68,7 +68,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 	void show() {
 		FLAlertLayer::show();
 		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
-		if (!Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
+		if (!this->m_mainLayer || !Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
 		bool timestep = false;
 		for (CCNode* child : CCArrayExt<CCNode*>(this->m_mainLayer->getChildren())) {
 			const std::string& nodeID = child->getID();
@@ -77,10 +77,10 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 				continue; // dont touch deltarune textboxes stuff
 			}
 			if (geode::cocos::getObjectName(child) == "cocos2d::extension::CCScale9Sprite" || geode::cocos::getObjectName(child) == "cocos2d::CCSprite") {
+				if (child->getID() == "background" && geode::cocos::getObjectName(child) == "cocos2d::extension::CCScale9Sprite") continue;
 				child->setVisible(false);
 			}
 		}
-		if (timestep && this->getChildByID("background")) this->getChildByID("background")->setVisible(true);
 		if (timestep || !this->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
 		if (std::filesystem::exists(customBGFile)) {

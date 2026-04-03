@@ -76,10 +76,12 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 				timestep = true;
 				continue; // dont touch deltarune textboxes stuff
 			}
-			if (geode::cocos::getObjectName(child) == "cocos2d::extension::CCScale9Sprite" || geode::cocos::getObjectName(child) == "cocos2d::CCSprite") {
+			geode::log::info("geode::cocos::getObjectName(child): {}", geode::cocos::getObjectName(child));
+			if (geode::cocos::getObjectName(child) == "CCScale9Sprite" || geode::cocos::getObjectName(child) == "CCSprite") {
 				child->setVisible(false);
 			}
 		}
+		if (timestep && this->getChildByID("background")) this->getChildByID("background")->setVisible(true);
 		if (timestep || !this->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
 		if (std::filesystem::exists(customBGFile)) {

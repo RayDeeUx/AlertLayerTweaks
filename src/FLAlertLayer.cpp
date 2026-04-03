@@ -91,7 +91,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 				newBackgroundSlice->setContentSize(bg->getContentSize());
 				newBackgroundSlice->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customBackgroundOpacity"), 0, 255));
 				newBGToAdd = newBackgroundSlice;
-			} else (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "CCScale9Sprite" && customBGFile.extension().string() == ".png") {
+			} else if (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "CCScale9Sprite" && customBGFile.extension().string() == ".png") {
 				cocos2d::extension::CCScale9Sprite* newBackgroundScale9 = cocos2d::extension::CCScale9Sprite::create(geode::utils::string::pathToString(customBGFile).c_str());
 				newBackgroundScale9->setContentSize(bg->getContentSize());
 				newBackgroundScale9->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customBackgroundOpacity"), 0, 255));

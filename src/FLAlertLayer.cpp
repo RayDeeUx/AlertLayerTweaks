@@ -105,7 +105,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			newBGToAdd->setPosition(bg->getPosition());
 			newBGToAdd->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBGToAdd->setID("custom-background"_spr);
-			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);
+			if (this->m_mainLayer) this->m_mainLayer->addChild(newBGToAdd);
 		} else if (this->m_mainLayer->getChildByID("background")) {
 			this->m_mainLayer->getChildByID("background")->setVisible(true);
 		}

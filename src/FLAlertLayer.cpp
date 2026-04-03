@@ -69,6 +69,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		FLAlertLayer::show();
 		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
 		if (!this->m_mainLayer || !Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
+		this->setColor(geode::Mod::get()->getSettingValue<cocos2d::ccColor3B>("backdropColor"));
+		this->setOpacity(geode::Mod::get()->getSettingValue<int>("backdropOpacity"));
 		bool timestep = false;
 		for (CCNode* child : CCArrayExt<CCNode*>(this->m_mainLayer->getChildren())) {
 			const std::string& nodeID = child->getID();

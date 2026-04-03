@@ -10,7 +10,7 @@
 	"name": "AlertLayerTweaks",
 	"version": "v1.0.5",
 	"developer": "RayDeeUx",
-	"description": "Modifies FLAlertLayers as you please; mostly to fit more text onto the screen. Useful for mods with long descriptions for their settings.",
+	"description": "Modifies FLAlertLayers as you please.",
 	"repository": "https://github.com/RayDeeUx/AlertLayerTweaks",
 	"dependencies": {
 		"geode.node-ids": ">=1.21.0",
@@ -25,7 +25,7 @@
 		},
 		"modsLayer": {
 			"name": "Only in Geode Mod Index",
-			"description": "Only tweak <cy>most</c> Alert Layers when viewing the Geode mod index, or descriptions of settings from Geode mods.",
+			"description": "Only tweak <cy>most</c> Alert Layers when viewing the Geode mod index.",
 			"type": "bool",
 			"default": false
 		},

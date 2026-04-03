@@ -88,8 +88,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			CCSprite* newBackground = CCSprite::create(geode::utils::string::pathToString(customBGFile).c_str());
 			newBackground->setID("custom-background"_spr);
 			newBackground->setZOrder(bg->getZOrder());
-			newBackground->setScaleX(newBackground->getContentWidth() / bg->getContentWidth());
-			newBackground->setScaleY(newBackground->getContentHeight() / bg->getContentHeight());
+			newBackground->setScaleX(std::clamp<float>(newBackground->getContentWidth() / bg->getContentWidth(), 0.f, 1.f));
+			newBackground->setScaleY(std::clamp<float>(newBackground->getContentHeight() / bg->getContentHeight(), 0.f, 1.f));
 			newBackground->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBackground->setPosition(bg->getPosition());
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBackground);

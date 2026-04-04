@@ -107,7 +107,7 @@
 			"description": "Set the opacity of the backdrop of the Alert Layer.",
 			"type": "int",
 			"default": 150,
-			"min": 1,
+			"min": 0,
 			"max": 255,
 			"control": {
 				"input": true,
@@ -161,6 +161,23 @@
 				"arrow-step": 5,
 				"big-arrow-step": 10,
 				"slider-step": 1
+			}
+		},
+		"customCornerSpriteWidthOrHeight": {
+			"name": "Custom Corner Sprite Width/Height",
+			"description": "Choose the width/height (it's a square) you want all of your custom corner sprites to be.\n\n<co>This setting value is in Cocos2d-x units, so you'll need a bit of trial and error!</c>",
+			"type": "float",
+			"default": 49.5,
+			"min": 0.00,
+			"max": 50.0,
+			"control": {
+				"input": true,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 1,
+				"big-arrow-step": 5,
+				"slider-step": 0.1
 			}
 		},
 		"customCornerTopLeft": {

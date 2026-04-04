@@ -67,7 +67,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 	void show() {
 		FLAlertLayer::show();
 		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
-		if (!this->m_mainLayer || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
+		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this))) return;
 		this->setColor(geode::Mod::get()->getSettingValue<cocos2d::ccColor3B>("backdropColor"));
 		this->setOpacity(geode::Mod::get()->getSettingValue<int>("backdropOpacity"));
 		bool timestep = false;
@@ -138,7 +138,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			this->m_mainLayer->getChildByID("background")->setZOrder(this->m_mainLayer->getChildByID("background")->getZOrder() - 1);
 		}
 		const float customCornerSpriteWidthOrHeight = std::clamp<float>(geode::Mod::get()->getSettingValue<float>("customCornerSpriteWidthOrHeight"), 0.f, 50.f);
-		if (tlExists) {
+		if (!eb && tlExists) {
 			CCSprite* tlSprite = CCSprite::create(geode::utils::string::pathToString(customCornerTopLeftFile).c_str());
 			tlSprite->setScaleX((tlSprite->getContentWidth() > 0.0f) ? (customCornerSpriteWidthOrHeight / tlSprite->getContentWidth()) : 1.0f);
 			tlSprite->setScaleY((tlSprite->getContentHeight() > 0.0f) ? (customCornerSpriteWidthOrHeight / tlSprite->getContentHeight()) : 1.0f);
@@ -147,7 +147,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			tlSprite->setID("custom-top-left-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(tlSprite, geode::Anchor::TopLeft);
 		}
-		if (trExists) {
+		if (!ec && trExists) {
 			CCSprite* trSprite = CCSprite::create(geode::utils::string::pathToString(customCornerTopRightFile).c_str());
 			trSprite->setScaleX((trSprite->getContentWidth() > 0.0f) ? (customCornerSpriteWidthOrHeight / trSprite->getContentWidth()) : 1.0f);
 			trSprite->setScaleY((trSprite->getContentHeight() > 0.0f) ? (customCornerSpriteWidthOrHeight / trSprite->getContentHeight()) : 1.0f);
@@ -156,7 +156,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			trSprite->setID("custom-top-right-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(trSprite, geode::Anchor::TopRight);
 		}
-		if (blExists) {
+		if (!ed && blExists) {
 			CCSprite* blSprite = CCSprite::create(geode::utils::string::pathToString(customCornerBottomLeftFile).c_str());
 			blSprite->setScaleX((blSprite->getContentWidth() > 0.0f) ? (customCornerSpriteWidthOrHeight / blSprite->getContentWidth()) : 1.0f);
 			blSprite->setScaleY((blSprite->getContentHeight() > 0.0f) ? (customCornerSpriteWidthOrHeight / blSprite->getContentHeight()) : 1.0f);
@@ -165,7 +165,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			blSprite->setID("custom-bottom-left-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(blSprite, geode::Anchor::BottomLeft);
 		}
-		if (brExists) {
+		if (!ee && brExists) {
 			CCSprite* brSprite = CCSprite::create(geode::utils::string::pathToString(customCornerBottomRightFile).c_str());
 			brSprite->setScaleX((brSprite->getContentWidth() > 0.0f) ? (customCornerSpriteWidthOrHeight / brSprite->getContentWidth()) : 1.0f);
 			brSprite->setScaleY((brSprite->getContentHeight() > 0.0f) ? (customCornerSpriteWidthOrHeight / brSprite->getContentHeight()) : 1.0f);

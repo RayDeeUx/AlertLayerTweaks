@@ -8,7 +8,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 	}
 	bool init(FLAlertLayerProtocol* delegate, char const* title, gd::string desc, char const* btn1, char const* btn2, float width, bool scroll, float height, float textScale) {
 		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
-		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) {
+		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this))) {
 			return FLAlertLayer::init(delegate, title, desc, btn1, btn2, width, scroll, height, textScale);
 		}
 		std::string titleString = title;

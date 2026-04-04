@@ -29,6 +29,11 @@
 			"type": "bool",
 			"default": false
 		},
+		"mildlyMoreAggressiveMatching": {
+			"name": "Slightly More Aggressive Alert Layer Detection",
+			"type": "bool",
+			"default": false
+		},
 		"flAlertWidthMultiplier": {
 			"name": "Width Multiplier",
 			"description": "Multiplies the width of <cy>most</c> Alert Layers\n(such as this one you're viewing).\n\nDon't worry, the mod will cap all widths to <cg>420</c> units.\n\n<cy>Enabling the \"Text Scroll\" setting will override whatever value you've set here.</c>",

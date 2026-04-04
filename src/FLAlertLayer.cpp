@@ -131,7 +131,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			sillyContainer = CCNode::create();
 			sillyContainer->setContentSize(this->m_mainLayer->getChildByID("background")->getContentSize());
 			sillyContainer->setAnchorPoint(this->m_mainLayer->getChildByID("background")->getAnchorPoint());
-			sillyContainer->setPosition(this->m_mainLayer->getChildByID("background")->getContentSize());
+			sillyContainer->setPosition(this->m_mainLayer->getChildByID("background")->getPosition());
 			sillyContainer->setZOrder(this->m_mainLayer->getChildByID("background")->getZOrder());
 			sillyContainer->setID("custom-corner-sprites-containers"_spr);
 			this->m_mainLayer->addChild(sillyContainer);

@@ -69,11 +69,11 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 	void show() {
 		FLAlertLayer::show();
 		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
-		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this) && !typeinfo_cast<QuickPopup*>(this))) return;
+		if (!this->getChildByID("main-layer") || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this) && !typeinfo_cast<QuickPopup*>(this))) return;
 		this->setColor(geode::Mod::get()->getSettingValue<cocos2d::ccColor3B>("backdropColor"));
 		this->setOpacity(geode::Mod::get()->getSettingValue<int>("backdropOpacity"));
 		bool timestep = false;
-		for (CCNode* child : CCArrayExt<CCNode*>(this->m_mainLayer->getChildren())) {
+		for (CCNode* child : CCArrayExt<CCNode*>(this->getChildByID("main-layer")->getChildren())) {
 			const std::string& nodeID = child->getID();
 			if (geode::utils::string::startsWith(nodeID, "timestepyt") && !timestep) {
 				timestep = true;
@@ -124,7 +124,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			newBGToAdd->setPosition(bg->getPosition());
 			newBGToAdd->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBGToAdd->setID("custom-background"_spr);
-			if (this->m_mainLayer) this->m_mainLayer->addChild(newBGToAdd);
+			if (this->getChildByID("main-layer")) this->getChildByID("main-layer")->addChild(newBGToAdd);
 		} else if (this->querySelector("main-layer > background")) {
 			this->querySelector("main-layer > background")->setVisible(true);
 		}
@@ -136,7 +136,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			sillyContainer->setPosition(this->querySelector("main-layer > background")->getPosition());
 			sillyContainer->setZOrder(this->querySelector("main-layer > background")->getZOrder());
 			sillyContainer->setID("custom-corner-sprites-containers"_spr);
-			this->m_mainLayer->addChild(sillyContainer);
+			this->getChildByID("main-layer")->addChild(sillyContainer);
 			this->querySelector("main-layer > background")->setZOrder(this->querySelector("main-layer > background")->getZOrder() - 1);
 		}
 		const float customCornerSpriteWidthOrHeight = std::clamp<float>(geode::Mod::get()->getSettingValue<float>("customCornerSpriteWidthOrHeight"), 0.f, 50.f);

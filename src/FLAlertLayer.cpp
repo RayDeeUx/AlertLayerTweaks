@@ -82,7 +82,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 				child->setVisible(false);
 			}
 		}
-		if (timestep || !this->m_mainLayer->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
+		if (timestep || !this->querySelector("main-layer > background")) return; // dont add custom backgrounds if deltarune textboxes is around
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
 		const std::filesystem::path& customCornerTopLeftFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customCornerTopLeft");
 		const std::filesystem::path& customCornerTopRightFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customCornerTopRight");
@@ -95,7 +95,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		auto blExists = std::filesystem::exists(customCornerBottomLeftFile, ed);
 		auto brExists = std::filesystem::exists(customCornerBottomRightFile, ee);
 		if (!ea && bgExists) {
-			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->m_mainLayer->getChildByID("background"));
+			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->querySelector("main-layer > background"));
 			CCNode* newBGToAdd = nullptr;
 			if (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "NineSlice" && customBGFile.extension().string() == ".png") {
 				geode::NineSlice* newBackgroundSlice = geode::NineSlice::create(geode::utils::string::pathToString(customBGFile).c_str());
@@ -123,19 +123,19 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			newBGToAdd->ignoreAnchorPointForPosition(bg->isIgnoreAnchorPointForPosition());
 			newBGToAdd->setID("custom-background"_spr);
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBGToAdd);
-		} else if (this->m_mainLayer->getChildByID("background")) {
-			this->m_mainLayer->getChildByID("background")->setVisible(true);
+		} else if (this->querySelector("main-layer > background")) {
+			this->querySelector("main-layer > background")->setVisible(true);
 		}
 		CCNode* sillyContainer = nullptr;
-		if (this->m_mainLayer->getChildByID("background") && (tlExists || trExists || blExists || brExists)) {
+		if (this->querySelector("main-layer > background") && (tlExists || trExists || blExists || brExists)) {
 			sillyContainer = CCNode::create();
-			sillyContainer->setContentSize(this->m_mainLayer->getChildByID("background")->getContentSize());
-			sillyContainer->setAnchorPoint(this->m_mainLayer->getChildByID("background")->getAnchorPoint());
-			sillyContainer->setPosition(this->m_mainLayer->getChildByID("background")->getPosition());
-			sillyContainer->setZOrder(this->m_mainLayer->getChildByID("background")->getZOrder());
+			sillyContainer->setContentSize(this->querySelector("main-layer > background")->getContentSize());
+			sillyContainer->setAnchorPoint(this->querySelector("main-layer > background")->getAnchorPoint());
+			sillyContainer->setPosition(this->querySelector("main-layer > background")->getPosition());
+			sillyContainer->setZOrder(this->querySelector("main-layer > background")->getZOrder());
 			sillyContainer->setID("custom-corner-sprites-containers"_spr);
 			this->m_mainLayer->addChild(sillyContainer);
-			this->m_mainLayer->getChildByID("background")->setZOrder(this->m_mainLayer->getChildByID("background")->getZOrder() - 1);
+			this->querySelector("main-layer > background")->setZOrder(this->querySelector("main-layer > background")->getZOrder() - 1);
 		}
 		const float customCornerSpriteWidthOrHeight = std::clamp<float>(geode::Mod::get()->getSettingValue<float>("customCornerSpriteWidthOrHeight"), 0.f, 50.f);
 		if (!eb && tlExists) {
@@ -165,7 +165,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			blSprite->setID("custom-bottom-left-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(blSprite, geode::Anchor::BottomLeft);
 		}
-		if (!ee && brExists) {
+		if (!e && brExists) {
 			CCSprite* brSprite = CCSprite::create(geode::utils::string::pathToString(customCornerBottomRightFile).c_str());
 			brSprite->setScaleX((brSprite->getContentWidth() > 0.0f) ? (customCornerSpriteWidthOrHeight / brSprite->getContentWidth()) : 1.0f);
 			brSprite->setScaleY((brSprite->getContentHeight() > 0.0f) ? (customCornerSpriteWidthOrHeight / brSprite->getContentHeight()) : 1.0f);

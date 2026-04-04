@@ -165,7 +165,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			blSprite->setID("custom-bottom-left-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(blSprite, geode::Anchor::BottomLeft);
 		}
-		if (!e && brExists) {
+		if (!ee && brExists) {
 			CCSprite* brSprite = CCSprite::create(geode::utils::string::pathToString(customCornerBottomRightFile).c_str());
 			brSprite->setScaleX((brSprite->getContentWidth() > 0.0f) ? (customCornerSpriteWidthOrHeight / brSprite->getContentWidth()) : 1.0f);
 			brSprite->setScaleY((brSprite->getContentHeight() > 0.0f) ? (customCornerSpriteWidthOrHeight / brSprite->getContentHeight()) : 1.0f);

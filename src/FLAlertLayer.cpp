@@ -2,15 +2,13 @@
 
 using namespace geode::prelude;
 
-class QuickPopup final : public FLAlertLayer {};
-
 class $modify(MyFLAlertLayer, FLAlertLayer) {
 	static void onModify(auto& self) {
 		(void) self.setHookPriority("FLAlertLayer::show", -3999);
 	}
 	bool init(FLAlertLayerProtocol* delegate, char const* title, gd::string desc, char const* btn1, char const* btn2, float width, bool scroll, float height, float textScale) {
 		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
-		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this) && !typeinfo_cast<QuickPopup*>(this))) {
+		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this))) {
 			return FLAlertLayer::init(delegate, title, desc, btn1, btn2, width, scroll, height, textScale);
 		}
 		std::string titleString = title;
@@ -69,7 +67,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 	void show() {
 		FLAlertLayer::show();
 		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
-		if (!this->getChildByID("main-layer") || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this) && !typeinfo_cast<QuickPopup*>(this))) return;
+		if (!this->getChildByID("main-layer") || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this))) return;
 		this->setColor(geode::Mod::get()->getSettingValue<cocos2d::ccColor3B>("backdropColor"));
 		this->setOpacity(geode::Mod::get()->getSettingValue<int>("backdropOpacity"));
 		bool timestep = false;
@@ -176,7 +174,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			brSprite->setID("custom-bottom-right-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(brSprite, geode::Anchor::BottomRight);
 		}
-		geode::Loader::get()->queueInMainLoader([fooBar = geode::Ref(this)]() {
+		geode::Loader::get()->queueInMainThread([fooBar = geode::Ref(this)]() {
 			if (typeinfo_cast<cocos2d::extension::CCScale9Sprite*>(fooBar->getChildByIDRecursive("background"))) fooBar->getChildByIDRecursive("background")->setVisible(false);
 		});
 	}

@@ -1,5 +1,4 @@
 #include <Geode/modify/FLAlertLayer.hpp>
-#include "Utils.hpp"
 
 using namespace geode::prelude;
 
@@ -8,8 +7,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		(void) self.setHookPriority("FLAlertLayer::show", -3999);
 	}
 	bool init(FLAlertLayerProtocol* delegate, char const* title, gd::string desc, char const* btn1, char const* btn2, float width, bool scroll, float height, float textScale) {
-		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
-		if (!Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) {
+		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
+		if (!geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) {
 			return FLAlertLayer::init(delegate, title, desc, btn1, btn2, width, scroll, height, textScale);
 		}
 		std::string titleString = title;
@@ -18,7 +17,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		float desiredScale = textScale;
 		float desiredWidth = width;
 		float desiredHeight = height;
-		if (Utils::getBool("logging")) {
+		if (geode::Mod::get()->getSettingValue<bool>("logging")) {
 			log::info("-- [BEFORE ALERTLAYERTWEAKS] --");
 			log::info("title: {}", titleString);
 			log::info("desc: {}", descString);
@@ -49,7 +48,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		if (Utils::getInt("bouncingTransition") != 0) {
 			m_noElasticity = (Utils::getInt("bouncingTransition") == -1);
 		}
-		if (Utils::getBool("logging")) {
+		if (geode::Mod::get()->getSettingValue<bool>("logging")) {
 			log::info("-- [AFTER ALERTLAYERTWEAKS] --");
 			log::info("title: {}", titleString);
 			log::info("desc: {}", descString);
@@ -67,8 +66,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 	}
 	void show() {
 		FLAlertLayer::show();
-		bool isModsLayer = CCDirector::get()->getRunningScene()->getChildByID("ModsLayer");
-		if (!this->m_mainLayer || !Utils::modEnabled() || (!isModsLayer && Utils::getBool("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
+		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
+		if (!this->m_mainLayer || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || !exact_cast<FLAlertLayer*>(this)) return;
 		this->setColor(geode::Mod::get()->getSettingValue<cocos2d::ccColor3B>("backdropColor"));
 		this->setOpacity(geode::Mod::get()->getSettingValue<int>("backdropOpacity"));
 		bool timestep = false;

@@ -176,5 +176,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			brSprite->setID("custom-bottom-right-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(brSprite, geode::Anchor::BottomRight);
 		}
+		geode::Loader::get()->queueInMainLoader([fooBar = geode::Ref(this)]() {
+			if (typeinfo_cast<coco2d::extension::CCScale9Sprite*>(fooBar->getChildByIDRecursive("background"))) fooBar->getChildByIDRecursive("background")->setVisible(false);
+		});
 	}
 };

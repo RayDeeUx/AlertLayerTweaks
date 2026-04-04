@@ -31,22 +31,22 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			log::info("friendly reminder to check if \"Fast Menu\" is enabled inside your in-game settings too :)");
 			log::info("also, there's a small chance text contents may have changed based on what mods you have installed. consult your mods list to confirm.");
 		}
-		if (Utils::getInt("textScroll") < 1) {
+		if (geode::Mod::get()->getSettingValue<int64_t>("textScroll") < 1) {
 			if (!desiredScroll) {
-				desiredScale = static_cast<float>(Utils::getDouble("textScale"));
+				desiredScale = static_cast<float>(geode::Mod::get()->getSettingValue<double>("textScale"));
 				if (desiredScale > 1.0f) desiredScale = 1.0f;
 			} else desiredHeight = 300.f;
 			if (width <= 420.f) {
-				desiredWidth = static_cast<float>(width * Utils::getDouble("flAlertWidthMultiplier"));
+				desiredWidth = static_cast<float>(width * geode::Mod::get()->getSettingValue<double>("flAlertWidthMultiplier"));
 				if (desiredWidth >= 420.f) desiredWidth = 420.f;
 			}
 		} else {
 			desiredWidth = 420.f;
 			desiredHeight = 300.f;
-			desiredScroll = (Utils::getInt("textScroll") != -1);
+			desiredScroll = (geode::Mod::get()->getSettingValue<int64_t>("textScroll") != -1);
 		}
-		if (Utils::getInt("bouncingTransition") != 0) {
-			m_noElasticity = (Utils::getInt("bouncingTransition") == -1);
+		if (geode::Mod::get()->getSettingValue<int64_t>("bouncingTransition") != 0) {
+			m_noElasticity = (geode::Mod::get()->getSettingValue<int64_t>("bouncingTransition") == -1);
 		}
 		if (geode::Mod::get()->getSettingValue<bool>("logging")) {
 			log::info("-- [AFTER ALERTLAYERTWEAKS] --");

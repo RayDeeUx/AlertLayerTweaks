@@ -85,7 +85,17 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		}
 		if (timestep || !this->m_mainLayer->getChildByID("background")) return; // dont add custom backgrounds if deltarune textboxes is around
 		const std::filesystem::path& customBGFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customBackground");
-		if (std::filesystem::exists(customBGFile)) {
+		const std::filesystem::path& customCornerTopLeftFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customCornerTopLeft");
+		const std::filesystem::path& customCornerTopRightFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customCornerTopRight");
+		const std::filesystem::path& customCornerBottomLeftFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customCornerBottomLeft");
+		const std::filesystem::path& customCornerBottomRightFile = geode::Mod::get()->getSettingValue<std::filesystem::path>("customCornerBottomRight");
+		std::error_code ea, eb, ec, ed, ee;
+		auto bgExists = std::filesystem::exists(customBGFile, ea);
+		auto tlExists = std::filesystem::exists(customCornerTopLeftFile, eb);
+		auto trExists = std::filesystem::exists(customCornerTopRightFile, ec);
+		auto blExists = std::filesystem::exists(customCornerBottomLeftFile, ed);
+		auto brExists = std::filesystem::exists(customCornerBottomRightFile, ee);
+		if (!ea && bgExists) {
 			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->m_mainLayer->getChildByID("background"));
 			CCNode* newBGToAdd = nullptr;
 			if (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "NineSlice" && customBGFile.extension().string() == ".png") {
@@ -116,6 +126,48 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			if (this->m_mainLayer) this->m_mainLayer->addChild(newBGToAdd);
 		} else if (this->m_mainLayer->getChildByID("background")) {
 			this->m_mainLayer->getChildByID("background")->setVisible(true);
+		}
+		CCNode* sillyContainer = nullptr;
+		if (this->m_mainLayer->getChildByID("background") && (tlExists || trExists || blExists || brExists)) {
+			sillyContainer = CCNode::create();
+			sillyContainer->setContentSize(this->m_mainLayer->getChildByID("background")->getContentSize());
+		}
+		if (tlExists) {
+			CCSprite* tlSprite = CCSprite::create(geode::utils::string::pathToString(customCornerTopLeftFile).c_str());
+			tlSprite->setScaleX((tlSprite->getContentWidth() > 0.0f) ? (49.5f / tlSprite->getContentWidth()) : 1.0f);
+			tlSprite->setScaleY((tlSprite->getContentHeight() > 0.0f) ? (49.5f / tlSprite->getContentHeight()) : 1.0f);
+			tlSprite->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customCornerTopLeftOpacity"), 0, 255));
+			
+			if (sillyContainer) sillyContainer->addChildAtPosition(tlSprite, geode::Anchor::TopLeft);
+		}
+		if (trExists) {
+			CCSprite* trSprite = CCSprite::create(geode::utils::string::pathToString(customCornerTopRightFile).c_str());
+			trSprite->setScaleX((trSprite->getContentWidth() > 0.0f) ? (49.5f / trSprite->getContentWidth()) : 1.0f);
+			trSprite->setScaleY((trSprite->getContentHeight() > 0.0f) ? (49.5f / trSprite->getContentHeight()) : 1.0f);
+			trSprite->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customCornerTopRightOpacity"), 0, 255));
+			
+			if (sillyContainer) sillyContainer->addChildAtPosition(trSprite, geode::Anchor::TopRight);
+		}
+		if (blExists) {
+			CCSprite* blSprite = CCSprite::create(geode::utils::string::pathToString(customCornerBottomLeftFile).c_str());
+			blSprite->setScaleX((blSprite->getContentWidth() > 0.0f) ? (49.5f / blSprite->getContentWidth()) : 1.0f);
+			blSprite->setScaleY((blSprite->getContentHeight() > 0.0f) ? (49.5f / blSprite->getContentHeight()) : 1.0f);
+			blSprite->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customCornerBottomLeftOpacity"), 0, 255));
+			
+			if (sillyContainer) sillyContainer->addChildAtPosition(blSprite, geode::Anchor::BottomLeft);
+		}
+		if (brExists) {
+			CCSprite* brSprite = CCSprite::create(geode::utils::string::pathToString(customCornerBottomRightFile).c_str());
+			brSprite->setScaleX((brSprite->getContentWidth() > 0.0f) ? (49.5f / brSprite->getContentWidth()) : 1.0f);
+			brSprite->setScaleY((brSprite->getContentHeight() > 0.0f) ? (49.5f / brSprite->getContentHeight()) : 1.0f);
+			brSprite->setOpacity(std::clamp<int>(geode::Mod::get()->getSettingValue<int>("customCornerBottomRightOpacity"), 0, 255));
+			
+			if (sillyContainer) sillyContainer->addChildAtPosition(brSprite, geode::Anchor::BottomRight);
+		}
+		if (sillyContainer && this->m_mainLayer->getChildByID("background")) {
+			this->m_mainLayer->addChild(sillyContainer);
+			sillyContainer->setZOrder(this->m_mainLayer->getChildByID("background")->getZOrder());
+			this->m_mainLayer->getChildByID("background")->setZOrder(this->m_mainLayer->getChildByID("background")->getZOrder() - 1);
 		}
 	}
 };

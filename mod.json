@@ -163,6 +163,138 @@
 				"slider-step": 1
 			}
 		},
+		"customCornerTopLeft": {
+			"name": "Custom Top Left Corner Sprite",
+			"description": "Leave blank to disable this feature.",
+			"type": "file",
+			"default": "",
+			"control": {
+				"filters": [
+					{
+						"description": "Images",
+						"files": [
+							"*.png", "*.gif", ".webp"
+						]
+					}
+				]
+			}
+		},
+		"customCornerTopLeftOpacity": {
+			"name": "Custom Top Left Corner Sprite Opacity",
+			"description": "Set the opacity of the custom top left corner sprite of your choice.",
+			"type": "int",
+			"default": 255,
+			"min": 1,
+			"max": 255,
+			"control": {
+				"input": true,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 5,
+				"big-arrow-step": 10,
+				"slider-step": 1
+			}
+		},
+		"customCornerTopRight": {
+			"name": "Custom Top Right Corner Sprite",
+			"description": "Leave blank to disable this feature.",
+			"type": "file",
+			"default": "",
+			"control": {
+				"filters": [
+					{
+						"description": "Images",
+						"files": [
+							"*.png", "*.gif", ".webp"
+						]
+					}
+				]
+			}
+		},
+		"customCornerTopRightOpacity": {
+			"name": "Custom Top Right Corner Sprite Opacity",
+			"description": "Set the opacity of the custom top right corner sprite of your choice.",
+			"type": "int",
+			"default": 255,
+			"min": 1,
+			"max": 255,
+			"control": {
+				"input": true,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 5,
+				"big-arrow-step": 10,
+				"slider-step": 1
+			}
+		},
+		"customCornerBottomLeft": {
+			"name": "Custom Bottom Left Corner Sprite",
+			"description": "Leave blank to disable this feature.",
+			"type": "file",
+			"default": "",
+			"control": {
+				"filters": [
+					{
+						"description": "Images",
+						"files": [
+							"*.png", "*.gif", ".webp"
+						]
+					}
+				]
+			}
+		},
+		"customCornerBottomLeftOpacity": {
+			"name": "Custom Bottom Left Corner Sprite Opacity",
+			"description": "Set the opacity of the custom bottom left corner sprite of your choice.",
+			"type": "int",
+			"default": 255,
+			"min": 1,
+			"max": 255,
+			"control": {
+				"input": true,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 5,
+				"big-arrow-step": 10,
+				"slider-step": 1
+			}
+		},
+		"customCornerBottomRight": {
+			"name": "Custom Bottom Right Corner Sprite",
+			"description": "Leave blank to disable this feature.",
+			"type": "file",
+			"default": "",
+			"control": {
+				"filters": [
+					{
+						"description": "Images",
+						"files": [
+							"*.png", "*.gif", ".webp"
+						]
+					}
+				]
+			}
+		},
+		"customCornerBottomRightOpacity": {
+			"name": "Custom Bottom Right Corner Sprite Opacity",
+			"description": "Set the opacity of the custom bottom right corner sprite of your choice.",
+			"type": "int",
+			"default": 255,
+			"min": 1,
+			"max": 255,
+			"control": {
+				"input": true,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 5,
+				"big-arrow-step": 10,
+				"slider-step": 1
+			}
+		},
 		"logging": {
 			"name": "Enable Logging",
 			"description": "Logs the properties of <cy>most</c> Alert Layers, in case something goes wrong.",

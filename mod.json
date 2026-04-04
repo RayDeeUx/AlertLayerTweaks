@@ -151,7 +151,7 @@
 			"description": "Set the opacity of the custom background of your choice.",
 			"type": "int",
 			"default": 255,
-			"min": 1,
+			"min": 0,
 			"max": 255,
 			"control": {
 				"input": true,
@@ -201,7 +201,7 @@
 			"description": "Set the opacity of the custom top left corner sprite of your choice.",
 			"type": "int",
 			"default": 255,
-			"min": 1,
+			"min": 0,
 			"max": 255,
 			"control": {
 				"input": true,
@@ -234,7 +234,7 @@
 			"description": "Set the opacity of the custom top right corner sprite of your choice.",
 			"type": "int",
 			"default": 255,
-			"min": 1,
+			"min": 0,
 			"max": 255,
 			"control": {
 				"input": true,
@@ -267,7 +267,7 @@
 			"description": "Set the opacity of the custom bottom left corner sprite of your choice.",
 			"type": "int",
 			"default": 255,
-			"min": 1,
+			"min": 0,
 			"max": 255,
 			"control": {
 				"input": true,
@@ -300,7 +300,7 @@
 			"description": "Set the opacity of the custom bottom right corner sprite of your choice.",
 			"type": "int",
 			"default": 255,
-			"min": 1,
+			"min": 0,
 			"max": 255,
 			"control": {
 				"input": true,

@@ -2,7 +2,7 @@
 
 using namespace geode::prelude;
 
-class QuickPopup : public CCNode final {};
+class QuickPopup final : public FLAlertLayer {};
 
 class $modify(MyFLAlertLayer, FLAlertLayer) {
 	static void onModify(auto& self) {

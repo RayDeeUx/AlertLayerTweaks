@@ -1,6 +1,8 @@
 # AlertLayerTweaks Changelog
 ## v1.0.5
-- Added options to use custom FLAlertLayer backgrounds.
+- Added options to use custom FLAlertLayer backgrounds, corner sprites, and backdrop colors/opacities.
+- Limit tweaks from this mod and its settings to strictly FLAlertLayers.
+  - To undo most of ths change for similar behavior from past versions of the mod, enable  `Slightly More Aggressive Alert Layer Detection`  .
 ## v1.0.4
 - Port to GD 2.2081.
 ## v1.0.3

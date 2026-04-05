@@ -1,4 +1,6 @@
 # AlertLayerTweaks Changelog
+## v1.0.6
+- Fix regeression with FLAlertLayer inheritance detection.
 ## v1.0.5
 - Added options to use custom FLAlertLayer backgrounds, corner sprites, and backdrop colors/opacities.
 - Limit tweaks from this mod and its settings to strictly FLAlertLayers.

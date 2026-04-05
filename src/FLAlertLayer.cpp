@@ -2,6 +2,8 @@
 
 using namespace geode::prelude;
 
+class QuickPopup : public CCNode final {};
+
 class $modify(MyFLAlertLayer, FLAlertLayer) {
 	static void onModify(auto& self) {
 		(void) self.setHookPriority("FLAlertLayer::show", -3999);
@@ -62,12 +64,13 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			log::info("friendly reminder to check if \"Fast Menu\" is enabled inside your in-game settings too :)");
 			log::info("also, there's a small chance text contents may have changed based on what mods you have installed. consult your mods list to confirm.");
 		}
+		this->setUserFlag("can_add_background"_spr);
 		return FLAlertLayer::init(delegate, title, desc, btn1, btn2, desiredWidth, desiredScroll, desiredHeight, desiredScale);
 	}
 	void show() {
 		FLAlertLayer::show();
 		bool isModsLayer = CCScene::get()->getChildByID("ModsLayer");
-		if (!this->getChildByID("main-layer") || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this))) return;
+		if (!this->getUserFlag("can_add_background"_spr) || !this->getChildByID("main-layer") || !geode::Mod::get()->getSettingValue<bool>("enabled") || (!isModsLayer && geode::Mod::get()->getSettingValue<bool>("modsLayer")) || (!geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !exact_cast<FLAlertLayer*>(this)) || (geode::Mod::get()->getSettingValue<bool>("mildlyMoreAggressiveMatching") && !typeinfo_cast<FLAlertLayer*>(this))) return;
 		this->setColor(geode::Mod::get()->getSettingValue<cocos2d::ccColor3B>("backdropColor"));
 		this->setOpacity(geode::Mod::get()->getSettingValue<int>("backdropOpacity"));
 		bool timestep = false;

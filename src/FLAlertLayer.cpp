@@ -94,7 +94,8 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 		auto trExists = std::filesystem::exists(customCornerTopRightFile, ec);
 		auto blExists = std::filesystem::exists(customCornerBottomLeftFile, ed);
 		auto brExists = std::filesystem::exists(customCornerBottomRightFile, ee);
-		if (!ea && bgExists) {
+		auto canAddBG = !ea && bgExists;
+		if (canAddBG) {
 			cocos2d::extension::CCScale9Sprite* bg = static_cast<cocos2d::extension::CCScale9Sprite*>(this->querySelector("main-layer > background"));
 			CCNode* newBGToAdd = nullptr;
 			if (geode::Mod::get()->getSettingValue<std::string>("customBackgroundAsNineSliceOrScale9") == "NineSlice" && customBGFile.extension().string() == ".png") {
@@ -174,8 +175,10 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			brSprite->setID("custom-bottom-right-corner-sprite"_spr);
 			if (sillyContainer) sillyContainer->addChildAtPosition(brSprite, geode::Anchor::BottomRight);
 		}
-		geode::Loader::get()->queueInMainThread([fooBar = geode::Ref(this)]() {
-			if (typeinfo_cast<cocos2d::extension::CCScale9Sprite*>(fooBar->getChildByIDRecursive("background"))) fooBar->getChildByIDRecursive("background")->setVisible(false);
-		});
+		if (!ea && bgExists) {
+			geode::Loader::get()->queueInMainThread([fooBar = geode::Ref(this)]() {
+				if (typeinfo_cast<cocos2d::extension::CCScale9Sprite*>(fooBar->getChildByIDRecursive("background"))) fooBar->getChildByIDRecursive("background")->setVisible(false);
+			});
+		}
 	}
 };

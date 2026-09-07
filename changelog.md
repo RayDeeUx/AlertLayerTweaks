@@ -1,4 +1,6 @@
 # AlertLayerTweaks Changelog
+## v1.0.7
+- Remove a queueInMainThread call.
 ## v1.0.6
 - Fix regeression with FLAlertLayer inheritance detection.
 ## v1.0.5

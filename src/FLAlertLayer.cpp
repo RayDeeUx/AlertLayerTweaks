@@ -2,8 +2,6 @@
 
 using namespace geode::prelude;
 
-class QuickPopup final : public FLAlertLayer {};
-
 class $modify(MyFLAlertLayer, FLAlertLayer) {
 	static void onModify(auto& self) {
 		(void) self.setHookPriority("FLAlertLayer::show", -3999);
@@ -179,9 +177,7 @@ class $modify(MyFLAlertLayer, FLAlertLayer) {
 			if (sillyContainer) sillyContainer->addChildAtPosition(brSprite, geode::Anchor::BottomRight);
 		}
 		if (!ea && bgExists) {
-			geode::Loader::get()->queueInMainThread([fooBar = geode::Ref(this)]() {
-				if (typeinfo_cast<cocos2d::extension::CCScale9Sprite*>(fooBar->getChildByIDRecursive("background"))) fooBar->getChildByIDRecursive("background")->setVisible(false);
-			});
+			if (typeinfo_cast<cocos2d::extension::CCScale9Sprite*>(this->getChildByIDRecursive("background"))) this->getChildByIDRecursive("background")->setVisible(false);
 		}
 	}
 };

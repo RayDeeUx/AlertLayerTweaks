@@ -1,5 +1,5 @@
 {
-	"geode": "5.4.0",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.alertlayertweaks",
 	"name": "AlertLayerTweaks",
-	"version": "v1.0.6",
+	"version": "v1.0.7",
 	"developer": "RayDeeUx",
 	"description": "Modifies FLAlertLayers as you please.",
-	"repository": "https://github.com/RayDeeUx/AlertLayerTweaks",
+	"repository": "https://codeberg.org/RayDeeUx/AlertLayerTweaks",
 	"dependencies": {
 		"geode.node-ids": ">=1.21.0",
 		"prevter.imageplus": ">=1.0.5"
